@@ -1,0 +1,27 @@
+digraph G {
+  rankdir=TB; nodesep=0.5; ranksep=0.35;
+  node [fontname="DejaVu Sans" fontsize=11 shape=box width=3 height=0.5];
+  edge [fontname="DejaVu Sans" fontsize=10];
+  start [label="Начало: averageRepairDays(requests)" shape=box style=rounded];
+  init [label="totalDays = 0; counter = 0"];
+  loop [label="Для каждой заявки\nrequest из requests" shape=hexagon];
+  cond [label="Дата завершения\nзадана?" shape=diamond width=2.4 height=1.0];
+  add [label="totalDays = totalDays +\n(дата завершения − дата добавления), дней"];
+  inc [label="counter = counter + 1"];
+  zero [label="counter = 0?" shape=diamond width=2 height=0.9];
+  empty [label="Результат: нет данных" shape=parallelogram];
+  calc [label="result = totalDays / counter"];
+  out [label="Вывод result" shape=parallelogram];
+  end [label="Конец" shape=box style=rounded];
+  start -> init -> loop;
+  loop -> cond [label="следующая"];
+  cond -> add [label="да"];
+  cond -> loop [label="нет"];
+  add -> inc -> loop;
+  loop -> zero [label="заявки\nкончились"];
+  zero -> empty [label="да"];
+  zero -> calc [label="нет"];
+  calc -> out;
+  empty -> end;
+  out -> end;
+}

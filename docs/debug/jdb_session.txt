@@ -1,0 +1,63 @@
+Initializing jdb ...
+> stop at bytservice.StatisticsService:32
+Deferring breakpoint bytservice.StatisticsService:32.
+It will be set after the class is loaded.
+> run
+run DebugDemo
+Set uncaught java.lang.Throwable
+Set deferred uncaught java.lang.Throwable
+> 
+VM Started: Set deferred breakpoint bytservice.StatisticsService:32
+
+Breakpoint hit: "thread=main", bytservice.StatisticsService.averageRepairDays(), line=32 bci=64
+32                counter++;
+
+main[1] where
+  [1] bytservice.StatisticsService.averageRepairDays (StatisticsService.java:32)
+  [2] DebugDemo.main (DebugDemo.java:8)
+main[1] locals
+Method arguments:
+requests = instance of java.util.ArrayList(id=753)
+Local variables:
+totalDays = 178
+counter = 0
+request = instance of bytservice.RepairRequest(id=754)
+main[1] print request.getId()
+ request.getId() = 3
+main[1] print request.getStartDate()
+ request.getStartDate() = "2022-07-07"
+main[1] print request.getCompletionDate()
+ request.getCompletionDate() = "2023-01-01"
+main[1] print totalDays
+ totalDays = 178
+main[1] print counter
+ counter = 0
+main[1] cont
+> 
+Breakpoint hit: "thread=main", bytservice.StatisticsService.averageRepairDays(), line=32 bci=64
+32                counter++;
+
+main[1] print totalDays
+ totalDays = 179
+main[1] print counter
+ counter = 1
+main[1] clear bytservice.StatisticsService:32
+Removed: breakpoint bytservice.StatisticsService:32
+main[1] stop at bytservice.StatisticsService:37
+Set breakpoint bytservice.StatisticsService:37
+main[1] cont
+> 
+Breakpoint hit: "thread=main", bytservice.StatisticsService.averageRepairDays(), line=37 bci=78
+37            return OptionalDouble.of((double) totalDays / counter);
+
+main[1] print totalDays
+ totalDays = 204
+main[1] print counter
+ counter = 3
+main[1] print (double) totalDays / counter
+ (double) totalDays / counter = 68
+main[1] cont
+> completed=3, average=68.0
+
+The application exited
+quit

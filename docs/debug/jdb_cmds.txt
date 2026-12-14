@@ -1,0 +1,20 @@
+stop at bytservice.StatisticsService:32
+run
+where
+locals
+print request.getId()
+print request.getStartDate()
+print request.getCompletionDate()
+print totalDays
+print counter
+cont
+print totalDays
+print counter
+clear bytservice.StatisticsService:32
+stop at bytservice.StatisticsService:37
+cont
+print totalDays
+print counter
+print (double) totalDays / counter
+cont
+quit

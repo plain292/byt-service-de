@@ -1,0 +1,19 @@
+digraph G {
+  rankdir=TB; nodesep=0.5; ranksep=0.35;
+  node [fontname="DejaVu Sans" fontsize=11 shape=box width=3 height=0.5];
+  edge [fontname="DejaVu Sans" fontsize=10];
+  start [label="Начало: countCompleted(requests)" shape=box style=rounded];
+  init [label="counter = 0"];
+  loop [label="Для каждой заявки\nrequest из requests" shape=hexagon];
+  cond [label="Статус заявки =\n«Готова к выдаче»?" shape=diamond width=2.6 height=1.1];
+  inc [label="counter = counter + 1"];
+  out [label="Вывод counter" shape=parallelogram];
+  end [label="Конец" shape=box style=rounded];
+  start -> init -> loop;
+  loop -> cond [label="следующая"];
+  cond -> inc [label="да"];
+  cond -> loop [label="нет"];
+  inc -> loop;
+  loop -> out [label="заявки\nкончились"];
+  out -> end;
+}

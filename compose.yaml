@@ -1,0 +1,29 @@
+# База данных MySQL 8.0 в Docker. При первом запуске сама создаёт таблицы и загружает данные
+# из папки database (файлы 01-05 выполняются по порядку номеров).
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: byt_service_mysql
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    ports:
+      - "127.0.0.1:${DB_PORT}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./database/02_import_data.sql:/docker-entrypoint-initdb.d/02_import_data.sql:ro
+      - ./database/03_views_queries_reports.sql:/docker-entrypoint-initdb.d/03_views_queries_reports.sql:ro
+      - ./database/04_users_roles.sql:/docker-entrypoint-initdb.d/04_users_roles.sql:ro
+      - ./database/05_quality_manager.sql:/docker-entrypoint-initdb.d/05_quality_manager.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  mysql_data:
